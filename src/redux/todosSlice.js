@@ -1,6 +1,7 @@
+// src/redux/todosSlice.js
 import { createSlice } from "@reduxjs/toolkit";
 
-const todoSlice = createSlice({
+const todosSlice = createSlice({
   name: "todos",
   initialState: [],
   reducers: {
@@ -17,5 +18,5 @@ const todoSlice = createSlice({
   },
 });
 
-export const { addTodo, toggleTodo, deleteTodo } = todoSlice.actions;
-export default todoSlice.reducer;
+export const { addTodo, toggleTodo, deleteTodo } = todosSlice.actions;
+export default todosSlice.reducer;

@@ -1,20 +1,15 @@
+// src/components/TodoList.jsx
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { toggleTodo, deleteTodo } from "../features/todos/todoSlice";
+import { useSelector } from "react-redux";
+import TodoItem from "./TodoItem";
 
 export default function TodoList() {
   const todos = useSelector((state) => state.todos);
-  const dispatch = useDispatch();
 
   return (
-    <ul className="todo-list">
+    <ul style={{ listStyle: "none", padding: 0 }}>
       {todos.map((todo) => (
-        <li key={todo.id} className={todo.completed ? "completed" : ""}>
-          <span onClick={() => dispatch(toggleTodo(todo.id))}>
-            {todo.text}
-          </span>
-          <button onClick={() => dispatch(deleteTodo(todo.id))}>❌</button>
-        </li>
+        <TodoItem key={todo.id} todo={todo} />
       ))}
     </ul>
   );

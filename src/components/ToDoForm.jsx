@@ -1,27 +1,31 @@
+// src/components/TodoForm.jsx
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addTodo } from "../features/todos/todoSlice";
+import { addTodo } from "../redux/todosSlice";
 
 export default function TodoForm() {
-  const [task, setTask] = useState("");
+  const [text, setText] = useState("");
   const dispatch = useDispatch();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!task.trim()) return;
-    dispatch(addTodo(task));
-    setTask("");
+    if (text.trim() === "") return;
+    dispatch(addTodo(text));
+    setText("");
   };
 
   return (
-    <form onSubmit={handleSubmit} className="todo-form">
+    <form onSubmit={handleSubmit} style={{ margin: "1rem" }}>
       <input
         type="text"
-        value={task}
-        onChange={(e) => setTask(e.target.value)}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
         placeholder="Enter a task..."
+        style={{ padding: "0.5rem", width: "250px" }}
       />
-      <button type="submit">Add</button>
+      <button type="submit" style={{ marginLeft: "10px", padding: "0.5rem 1rem" }}>
+        Add
+      </button>
     </form>
   );
 }
